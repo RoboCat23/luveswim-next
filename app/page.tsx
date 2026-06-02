@@ -784,7 +784,7 @@ export default function Home() {
                   className="leading-relaxed mb-4"
                   style={{ color: "rgba(255,255,255,0.88)", fontSize: "1.08rem" }}
                 >
-                  I&apos;m currently a freshman at the University of Houston&apos;s Bauer College of Business, with over 4 years of experience in lifeguarding, lifeguard supervision, swim instruction, and childcare.
+                  I&apos;m currently a sophomore at the University of Houston&apos;s Bauer College of Business, with over 4 years of experience in lifeguarding, lifeguard supervision, swim instruction, and childcare.
                 </p>
                 <p
                   className="leading-relaxed mb-4"
