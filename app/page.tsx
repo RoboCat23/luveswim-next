@@ -267,7 +267,8 @@ export default function Home() {
 
   // ─── Contact modal ────────────────────────────────────────────────────────
   const [contactOpen, setContactOpen] = useState(false);
-  const [formState, setFormState] = useState({ name: "", email: "", phone: "", swimmers: "", message: "" });
+  const [modalType, setModalType] = useState<"swim" | "lifeguard">("swim");
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "" });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
@@ -482,7 +483,7 @@ export default function Home() {
           <Reveal delay={0.3}>
             <div className="flex flex-wrap gap-4 justify-center mt-8">
               <button
-                onClick={() => setContactOpen(true)}
+                onClick={() => { setContactOpen(true); setModalType("swim"); }}
                 className="btn-pulse inline-flex items-center gap-2 px-8 py-4 rounded-full text-white"
                 style={{
                   background: "linear-gradient(135deg, #FF6B6B, #e85555)",
@@ -915,6 +916,7 @@ export default function Home() {
                   ctaText: "Book a Lesson",
                   ctaHref: null,
                   onClickContact: true,
+                  modalType: "swim" as const,
                 },
                 {
                   icon: "👨‍👩‍👧‍👦",
@@ -932,6 +934,7 @@ export default function Home() {
                   ctaText: "Reserve Your Package",
                   ctaHref: null,
                   onClickContact: true,
+                  modalType: "swim" as const,
                 },
                 {
                   icon: "🛟",
@@ -944,8 +947,9 @@ export default function Home() {
                   accent: "#FF6B6B",
                   textOnAccent: "#ffffff",
                   ctaText: "Check Availability",
-                  ctaHref: BOOKING_URL,
-                  onClickContact: false,
+                  ctaHref: null,
+                  onClickContact: true,
+                  modalType: "lifeguard" as const,
                 },
               ].map((s, i) => {
                 const isPopular = s.tag === "Most Popular";
@@ -1063,7 +1067,7 @@ export default function Home() {
                         {/* CTA */}
                         {s.onClickContact ? (
                           <button
-                            onClick={() => setContactOpen(true)}
+                            onClick={() => { setContactOpen(true); setModalType(s.modalType); }}
                             className="w-full text-center py-4 rounded-2xl text-sm transition-all duration-200 hover:scale-[1.02]"
                             style={{
                               background: `linear-gradient(135deg, ${s.accent}, ${s.accent}dd)`,
@@ -1743,11 +1747,11 @@ export default function Home() {
                       const res = await fetch("/api/contact", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(formState),
+                        body: JSON.stringify({ ...formState, type: modalType }),
                       });
                       if (res.ok) {
                         setSubmitted(true);
-                        setFormState({ name: "", email: "", phone: "", swimmers: "", message: "" });
+                        setFormState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "" });
                       } else {
                         setSendError("Something went wrong. Please try again or email us directly.");
                       }
@@ -1786,13 +1790,39 @@ export default function Home() {
                     className="w-full px-4 py-3 rounded-xl text-sm"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
                   />
-                  <input
-                    placeholder="How many swimmers? (e.g. 2 kids, 1 adult)"
-                    value={formState.swimmers}
-                    onChange={(e) => setFormState(s => ({ ...s, swimmers: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl text-sm"
-                    style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
-                  />
+                  {modalType === "swim" ? (
+                    <input
+                      placeholder="How many swimmers? (e.g. 2 kids, 1 adult)"
+                      value={formState.swimmers}
+                      onChange={(e) => setFormState(s => ({ ...s, swimmers: e.target.value }))}
+                      className="w-full px-4 py-3 rounded-xl text-sm"
+                      style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
+                    />
+                  ) : (
+                    <>
+                      <input
+                        placeholder="Party date (e.g. June 15, 2026)"
+                        value={formState.partyDate}
+                        onChange={(e) => setFormState(s => ({ ...s, partyDate: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-xl text-sm"
+                        style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
+                      />
+                      <input
+                        placeholder="Estimated number of swimmers"
+                        value={formState.estimatedSwimmers}
+                        onChange={(e) => setFormState(s => ({ ...s, estimatedSwimmers: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-xl text-sm"
+                        style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
+                      />
+                      <input
+                        placeholder="Ages of swimmers (e.g. 4–12)"
+                        value={formState.swimmerAges}
+                        onChange={(e) => setFormState(s => ({ ...s, swimmerAges: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-xl text-sm"
+                        style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
+                      />
+                    </>
+                  )}
                   <textarea
                     rows={3}
                     placeholder="Anything else we should know?"
@@ -1810,7 +1840,7 @@ export default function Home() {
                     className="w-full py-3.5 rounded-xl text-white transition-all hover:opacity-90 disabled:opacity-60"
                     style={{ background: "linear-gradient(135deg, #0CC0DF, #0093B2)", fontWeight: 700 }}
                   >
-                    {sending ? "Sending…" : "Apply →"}
+                    {sending ? "Sending…" : "Submit →"}
                   </button>
                 </form>
               </>

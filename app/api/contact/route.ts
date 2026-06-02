@@ -56,14 +56,15 @@ function emailShell(bodyContent: string): string {
 }
 
 // ─── Seth notification email ──────────────────────────────────────────────────
-function sethEmailHtml(name: string, email: string, phone: string, swimmers: string, message: string): string {
+function sethEmailHtml(name: string, email: string, phone: string, type: string, swimmers: string, message: string, partyDate: string, estimatedSwimmers: string, swimmerAges: string): string {
+  const isLifeguard = type === "lifeguard";
   return emailShell(`
     <!-- Tag -->
     <p style="margin:0 0 4px;font-size:11px;color:#0CC0DF;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
-      🏊 New Lesson Request
+      ${isLifeguard ? "🛟 New Lifeguard Inquiry" : "🏊 New Lesson Request"}
     </p>
     <h1 style="margin:0 0 6px;font-size:24px;font-weight:800;color:#003B4A;line-height:1.3;">
-      ${name} wants to book a lesson
+      ${name} ${isLifeguard ? "needs a lifeguard" : "wants to book a lesson"}
     </h1>
     <p style="margin:0 0 28px;font-size:14px;color:#6b8796;line-height:1.6;">
       New contact request just landed from luveswim.com
@@ -90,10 +91,25 @@ function sethEmailHtml(name: string, email: string, phone: string, swimmers: str
                 <a href="tel:${phone}" style="color:#0093B2;font-weight:600;text-decoration:none;">${phone}</a>
               </td>
             </tr>` : ""}
+            ${isLifeguard ? `
+            ${partyDate ? `<tr>
+              <td style="padding:7px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Party Date</td>
+              <td style="padding:7px 0;font-size:15px;color:#1A2E3B;">${partyDate}</td>
+            </tr>` : ""}
+            ${estimatedSwimmers ? `<tr>
+              <td style="padding:7px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Est. Swimmers</td>
+              <td style="padding:7px 0;font-size:15px;color:#1A2E3B;">${estimatedSwimmers}</td>
+            </tr>` : ""}
+            ${swimmerAges ? `<tr>
+              <td style="padding:7px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Ages</td>
+              <td style="padding:7px 0;font-size:15px;color:#1A2E3B;">${swimmerAges}</td>
+            </tr>` : ""}
+            ` : `
             ${swimmers ? `<tr>
               <td style="padding:7px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Swimmers</td>
               <td style="padding:7px 0;font-size:15px;color:#1A2E3B;">${swimmers}</td>
             </tr>` : ""}
+            `}
             ${message ? `<tr>
               <td style="padding:10px 0 4px;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;vertical-align:top;">Message</td>
               <td style="padding:10px 0 4px;font-size:14px;color:#3d5260;line-height:1.65;">${message}</td>
@@ -117,17 +133,18 @@ function sethEmailHtml(name: string, email: string, phone: string, swimmers: str
 }
 
 // ─── Applicant confirmation email ─────────────────────────────────────────────
-function applicantEmailHtml(name: string, email: string, phone: string, swimmers: string, message: string): string {
+function applicantEmailHtml(name: string, email: string, phone: string, type: string, swimmers: string, message: string, partyDate: string, estimatedSwimmers: string, swimmerAges: string): string {
+  const isLifeguard = type === "lifeguard";
   return emailShell(`
     <!-- Greeting -->
     <p style="margin:0 0 4px;font-size:11px;color:#0CC0DF;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
       Message Received ✓
     </p>
     <h1 style="margin:0 0 16px;font-size:26px;font-weight:800;color:#003B4A;line-height:1.3;">
-      Hey ${name}, you&apos;re one step closer to the water! 🏊‍♂️
+      ${isLifeguard ? `Hey ${name}, your lifeguard request is in! 🛟` : `Hey ${name}, you&apos;re one step closer to the water! 🏊‍♂️`}
     </h1>
     <p style="margin:0 0 20px;font-size:15px;color:#3d5260;line-height:1.75;">
-      We&apos;ve got your message and will be in touch within <strong style="color:#0093B2;">24 hours</strong> to set up your first lesson. Get ready to make a splash.
+      We&apos;ve got your message and will be in touch within <strong style="color:#0093B2;">24 hours</strong> ${isLifeguard ? "to confirm your lifeguard details." : "to set up your first lesson. Get ready to make a splash."}
     </p>
 
     <!-- Submission summary card -->
@@ -148,10 +165,25 @@ function applicantEmailHtml(name: string, email: string, phone: string, swimmers
               <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Phone</td>
               <td style="padding:6px 0;font-size:14px;color:#1A2E3B;">${phone}</td>
             </tr>
+            ${isLifeguard ? `
+            ${partyDate ? `<tr>
+              <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Party Date</td>
+              <td style="padding:6px 0;font-size:14px;color:#1A2E3B;">${partyDate}</td>
+            </tr>` : ""}
+            ${estimatedSwimmers ? `<tr>
+              <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Est. Swimmers</td>
+              <td style="padding:6px 0;font-size:14px;color:#1A2E3B;">${estimatedSwimmers}</td>
+            </tr>` : ""}
+            ${swimmerAges ? `<tr>
+              <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Ages</td>
+              <td style="padding:6px 0;font-size:14px;color:#1A2E3B;">${swimmerAges}</td>
+            </tr>` : ""}
+            ` : `
             ${swimmers ? `<tr>
               <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Swimmers</td>
               <td style="padding:6px 0;font-size:14px;color:#1A2E3B;">${swimmers}</td>
             </tr>` : ""}
+            `}
             ${message ? `<tr>
               <td style="padding:6px 0;font-size:12px;color:#9aacb4;font-weight:700;text-transform:uppercase;letter-spacing:1px;vertical-align:top;">Notes</td>
               <td style="padding:6px 0;font-size:14px;color:#3d5260;line-height:1.55;">${message}</td>
@@ -222,7 +254,7 @@ export async function POST(req: NextRequest) {
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    const { name, email, phone, swimmers, message } = await req.json();
+    const { name, email, phone, swimmers, message, partyDate, estimatedSwimmers, swimmerAges, type } = await req.json();
 
     if (!name || !email) {
       return NextResponse.json({ error: "Name and email are required." }, { status: 400 });
@@ -233,14 +265,14 @@ export async function POST(req: NextRequest) {
         from: FROM,
         to: SETH_EMAIL,
         replyTo: email,
-        subject: `New contact request from ${name}`,
-        html: sethEmailHtml(name, email, phone ?? "", swimmers ?? "", message ?? ""),
+        subject: type === "lifeguard" ? `New lifeguard inquiry from ${name}` : `New swim lesson request from ${name}`,
+        html: sethEmailHtml(name, email, phone ?? "", type ?? "swim", swimmers ?? "", message ?? "", partyDate ?? "", estimatedSwimmers ?? "", swimmerAges ?? ""),
       }),
       resend.emails.send({
         from: FROM,
         to: email,
-        subject: "We got your message — LUVE Swim",
-        html: applicantEmailHtml(name, email, phone ?? "", swimmers ?? "", message ?? ""),
+        subject: type === "lifeguard" ? "Lifeguard request received — LUVE Swim" : "We got your message — LUVE Swim",
+        html: applicantEmailHtml(name, email, phone ?? "", type ?? "swim", swimmers ?? "", message ?? "", partyDate ?? "", estimatedSwimmers ?? "", swimmerAges ?? ""),
       }),
     ]);
 
