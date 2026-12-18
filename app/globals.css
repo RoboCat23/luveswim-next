@@ -341,3 +341,136 @@ section[id] {
 [data-custom-class='link'], [data-custom-class='link'] * { color: #0093B2 !important; font-size: 14px !important; font-family: Arial !important; word-break: break-word !important; }
 bdt { display: inline; }
 .MsoNormal { margin: 0; }
+/* ── Summer priority-list pop-up ─────────────────────────────────────────── */
+.pl {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: #005F7A;
+  color: #fff;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  box-shadow: 0 30px 80px rgba(0, 18, 28, 0.5);
+}
+.pl::-webkit-scrollbar { display: none; }
+.pl::backdrop { background: rgba(0, 26, 37, 0.62); }
+.pl[open] { animation: pl-in 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.pl[open]::backdrop { animation: pl-fade 0.35s ease-out; }
+@keyframes pl-in { from { opacity: 0; transform: translateY(36px); } }
+@keyframes pl-fade { from { opacity: 0; } }
+
+.pl-card { position: relative; }
+.pl-close {
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; color: #003B4A; cursor: pointer;
+}
+.pl-close:hover { background: rgba(255, 255, 255, 0.5); }
+
+.pl-sky {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 40px 24px 74px;
+  background: linear-gradient(180deg, #A9DEEF 0%, #D9F0F3 46%, #FFE9B4 100%);
+  color: #003B4A;
+}
+.pl-sky h2 {
+  position: relative; z-index: 1;
+  font: 700 clamp(1.8rem, 6.6vw, 2.55rem)/1.08 'Fraunces', Georgia, serif;
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+.pl-sky p { position: relative; z-index: 1; margin-top: 8px; font-size: 1.05rem; font-weight: 600; }
+.pl-sun {
+  position: absolute; left: 50%; bottom: -62px; width: 176px; height: 176px; margin-left: -88px;
+  border-radius: 50%;
+  background: #FFD166;
+  box-shadow: 0 0 0 26px rgba(255, 209, 102, 0.32), 0 0 0 60px rgba(255, 209, 102, 0.17);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pl[open] .pl-sun { animation: pl-rise 1.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes pl-rise { from { transform: translateY(130px); } }
+.pl-joined .pl-sun { transform: translateY(-34px); }
+
+.pl-wave { position: absolute; left: 0; bottom: -1px; width: 200%; display: flex; animation: wave-drift 15s linear infinite; }
+.pl-wave svg { width: 50%; height: 34px; flex: none; display: block; }
+.pl-wave-back { animation-duration: 23s; animation-direction: reverse; fill: #0CC0DF; }
+.pl-wave-back svg { height: 45px; border-bottom: 12px solid #0CC0DF; }
+.pl-wave-front { fill: #007F9D; }
+
+.pl-water { padding: 12px 28px 20px; background: linear-gradient(180deg, #007F9D 0%, #005F7A 100%); }
+.pl-water h3 { font: 700 1.5rem/1.2 'Fraunces', Georgia, serif; letter-spacing: -0.01em; text-align: center; }
+.pl-sub { margin: 4px 0 18px; text-align: center; }
+.pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pl-wide { grid-column: 1 / -1; }
+
+.pl-field, .pl-details { position: relative; border-radius: 13px; background: #fff; color: #1A2E3B; }
+.pl-field:focus-within, .pl-details:focus-within { box-shadow: 0 0 0 3px #FFD166; }
+.pl-field input, .pl-field select {
+  width: 100%; height: 54px; padding: 20px 14px 4px;
+  border: 0; border-radius: inherit; outline: 0;
+  background: transparent; font-size: 16px; font-weight: 600; appearance: none;
+}
+.pl-field select { padding-right: 34px; text-overflow: ellipsis; cursor: pointer; }
+.pl-field label {
+  position: absolute; left: 14px; top: 16px; pointer-events: none;
+  color: #4A6472; font-size: 15px; line-height: 22px; transform-origin: 0 0;
+  transition: transform 0.16s ease-out;
+}
+.pl-field input:focus + label,
+.pl-field input:not(:placeholder-shown) + label,
+.pl-field select[data-filled="true"] + label { transform: translateY(-11px) scale(0.8); }
+.pl-chevron { position: absolute; right: 14px; top: 23px; color: #007F9D; pointer-events: none; }
+.pl-details { padding: 9px 14px 6px; }
+.pl-details label { display: block; font-size: 15px; color: #4A6472; }
+.pl-details textarea {
+  display: block; width: 100%; border: 0; outline: 0; resize: none;
+  background: transparent; font-size: 16px; line-height: 1.4;
+}
+.pl-details textarea::placeholder { color: #6A808C; font-size: 14px; }
+
+.pl-submit {
+  width: 100%; min-height: 54px; margin-top: 14px; border-radius: 13px;
+  background: #FFD166; color: #003B4A; font-size: 1.08rem; font-weight: 800; cursor: pointer;
+  transition: background 0.15s;
+}
+.pl-submit:hover { background: #FFDC8A; }
+.pl-submit:disabled { opacity: 0.7; cursor: default; }
+.pl-req { margin-top: 10px; text-align: center; font-size: 14px; }
+.pl-error { margin-top: 12px; padding: 10px 14px; border-radius: 11px; background: #fff; color: #A32020; font-size: 15px; font-weight: 600; }
+.pl-done { padding: 14px 0 12px; text-align: center; font-size: 1.1rem; line-height: 1.5; }
+.pl-done p { max-width: 24em; margin: 0 auto 10px; }
+
+.pl-tab {
+  position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  min-height: 48px; padding: 0 20px; border-radius: 14px;
+  background: #FFD166; color: #003B4A; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 26, 37, 0.32);
+  animation: pl-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pl-tab:hover { background: #FFDC8A; }
+.pl :is(button, a):focus-visible, .pl-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pl .pl-close:focus-visible { outline-color: #003B4A; outline-offset: -4px; }
+
+@media (max-width: 520px) {
+  .pl-sky { padding: 30px 40px 58px; }
+  .pl-sky p { margin-top: 5px; font-size: 1rem; }
+  .pl-sun { width: 140px; height: 140px; margin-left: -70px; }
+  .pl-water { padding-inline: 16px; }
+  .pl-sub { margin-bottom: 14px; }
+  .pl-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl[open], .pl[open]::backdrop, .pl[open] .pl-sun, .pl-wave, .pl-tab { animation: none; }
+  .pl-sun, .pl-field label { transition: none; }
+}
+
+/* Contact form select: match the height and shape of the inputs around it */
+.contact-select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}

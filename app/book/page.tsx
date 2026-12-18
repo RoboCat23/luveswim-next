@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const credentials = [
   { icon: "🛡️", label: "CPR/AED Certified" },
-  { icon: "🏊", label: "4+ Years Swim Instruction" },
+  { icon: "🏊", label: "Trained LUVE Instructors" },
   { icon: "🧑‍🤝‍🧑", label: "Kids & Adults Welcome" },
   { icon: "🏆", label: "Competitive Swim Background" },
   { icon: "🏡", label: "Residential Pools" },
@@ -57,7 +57,7 @@ export default function BookPage() {
             className="text-xs uppercase tracking-widest mb-4"
             style={{ color: "rgba(255,255,255,0.55)", fontWeight: 800, letterSpacing: "0.18em" }}
           >
-            HTX&apos;s Best Swim Instructor
+            HTX&apos;s Best Swim Team
           </p>
           <h1
             className="font-pacifico mb-5"
@@ -74,7 +74,7 @@ export default function BookPage() {
             className="max-w-sm mx-auto"
             style={{ color: "rgba(255,255,255,0.78)", lineHeight: 1.75, fontSize: "1rem", fontWeight: 500 }}
           >
-            Pick a time. We come to your residential or community pool, so you don&apos;t have to drive anywhere.
+            Pick a time. We come to your residential or community pool, so you don&apos;t have to drive anywhere. Want a specific instructor? Select them when you book. Otherwise we&apos;ll match you with one of our qualified instructors.
           </p>
         </div>
 

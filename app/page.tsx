@@ -4,12 +4,16 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
+import PriorityPopup from "@/components/PriorityPopup";
 
 const BOOKING_URL = "/book";
 const PHONE_TEL = "tel:+18326005534";
 const PHONE_DISPLAY = "(832) 600-5534";
 const EMAIL_HREF = "mailto:contact@luveswim.com";
 const EMAIL = "contact@luveswim.com";
+
+// Instructor preference choices in the lesson form.
+const INSTRUCTOR_PREFS = ["Male instructor", "Female instructor"];
 
 // ─── Inline SVG Creatures ───────────────────────────────────────────────────
 
@@ -268,7 +272,7 @@ export default function Home() {
   // ─── Contact modal ────────────────────────────────────────────────────────
   const [contactOpen, setContactOpen] = useState(false);
   const [modalType, setModalType] = useState<"swim" | "lifeguard">("swim");
-  const [formState, setFormState] = useState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "", instructor: "" });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
@@ -735,7 +739,7 @@ export default function Home() {
                   >
                     <Image
                       src="/seth.jpg"
-                      alt="Seth Green — LUVESWIM Instructor"
+                      alt="Seth Green — Founder of LUVE Swim"
                       fill
                       className="object-cover"
                       sizes="300px"
@@ -766,7 +770,7 @@ export default function Home() {
                   }}
                 >
                 <p className="section-label mb-3" style={{ color: "#0CC0DF" }}>
-                  Meet Your Instructor
+                  Meet the Founder
                 </p>
                 <h2
                   className="font-pacifico leading-snug mb-6"
@@ -778,37 +782,43 @@ export default function Home() {
                 >
                   Hi, I&apos;m Seth Green,<br />
                   founder of{" "}
-                  <span style={{ color: "#FF6B6B" }}>LUVE Swim.</span>
+                  <span style={{ color: "#FF6B6B" }}>LUVE SWIM.</span>
                 </h2>
                 <p
                   className="leading-relaxed mb-4"
                   style={{ color: "rgba(255,255,255,0.88)", fontSize: "1.08rem" }}
                 >
-                  I&apos;m currently a sophomore at the University of Houston&apos;s Bauer College of Business, with over 4 years of experience in lifeguarding, lifeguard supervision, swim instruction, and childcare.
+                  I&apos;m currently a junior at the University of Houston&apos;s Bauer College of Business, with over 5 years of experience in lifeguarding, lifeguard supervision, swim instruction, and childcare.
                 </p>
                 <p
                   className="leading-relaxed mb-4"
                   style={{ color: "rgba(255,255,255,0.88)", fontSize: "1.08rem" }}
                 >
-                  I&apos;ve worked with children ages 2&ndash;17 both in and out of the water, focusing on building confidence, safety, and strong swimming fundamentals. Growing up around the water and competing in swimming, I&apos;ve always had a passion for helping others learn.
+                  My team works with children ages 2&ndash;17, as well as adults of all ages, focusing on building confidence, safety, and strong swimming fundamentals. Growing up around the water and competing in swimming, I&apos;ve always had a passion for helping others learn.
                 </p>
                 <p
                   className="leading-relaxed mb-4"
                   style={{ color: "rgba(255,255,255,0.88)", fontSize: "1.08rem" }}
                 >
-                  I created LUVE Swim to provide personalized, high-quality swim lessons that meet each swimmer where they are, whether they&apos;re just starting or looking to improve. I take pride in creating a safe, fun, and structured environment for every swimmer.
+                  I created LUVE SWIM to provide personalized, high-quality swim lessons that meet each swimmer where they are, whether they&apos;re just starting or looking to improve.
+                </p>
+                <p
+                  className="leading-relaxed mb-4"
+                  style={{ color: "rgba(255,255,255,0.88)", fontSize: "1.08rem" }}
+                >
+                  Since starting LUVE SWIM, I&apos;ve had the opportunity to grow my team and bring on male and female instructors who share my passion for swimming and helping others learn. Together, we take pride in making swimming a safe, fun, and enjoyable experience.
                 </p>
                 <p
                   className="leading-relaxed mb-4 italic"
                   style={{ color: "#0CC0DF", fontSize: "1.08rem", fontWeight: 600 }}
                 >
-                  Don&apos;t forget your &ldquo;U CAN&rdquo; energy… i&apos;ll see you in the water 🏊‍♂️
+                  Don&apos;t forget your &ldquo;U CAN&rdquo; energy… we&apos;ll see you in the water! 🏊‍♂️
                 </p>
                 <div className="flex flex-wrap gap-3 mb-8">
                   {[
                     { icon: "🛡️", label: "CPR/AED Certified" },
-                    { icon: "🏊", label: "4+ Years Swim Instructor" },
-                    { icon: "🛟", label: "4+ Years Lifeguard Supervisor" },
+                    { icon: "🏊", label: "Founder: 5+ Years Teaching" },
+                    { icon: "🛟", label: "Founder: 5+ Years Lifeguard Supervisor" },
                     { icon: "🏡", label: "Residential Pools" },
                     { icon: "🏘️", label: "Community Pools" },
                     { icon: "🏆", label: "Competitive Swim Background" },
@@ -826,6 +836,27 @@ export default function Home() {
                       {c.icon} {c.label}
                     </span>
                   ))}
+                </div>
+                <div
+                  className="rounded-2xl p-5"
+                  style={{ background: "rgba(12,192,223,0.1)", border: "1px solid rgba(12,192,223,0.3)" }}
+                >
+                  <p className="section-label mb-3" style={{ color: "#FFD166" }}>
+                    THE LUVE STANDARD
+                  </p>
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2" style={{ color: "rgba(255,255,255,0.9)", fontSize: "0.98rem", fontWeight: 600 }}>
+                    {[
+                      "CPR/AED Certified",
+                      "Background Checked",
+                      "Experienced Swim Instructors",
+                      "Male and Female Instructors Available",
+                    ].map((t) => (
+                      <li key={t}>✓ {t}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-sm" style={{ color: "rgba(255,255,255,0.7)" }}>
+                    Have a preferred instructor? Request one when booking! Otherwise, we&apos;ll match you with one of our qualified instructors based on your swimmer&apos;s needs, location, and availability.
+                  </p>
                 </div>
                 </div>
               </Reveal>
@@ -1580,7 +1611,7 @@ export default function Home() {
                   className="object-contain brightness-0 invert mb-3"
                 />
                 <p className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
-                  HTX&apos;s Best Swim Instructor
+                  HTX&apos;s Best Swim Team
                 </p>
                 <p className="mt-2 text-sm italic" style={{ color: "rgba(255,255,255,0.4)" }}>
                   &quot;Where U Can Do It&quot;
@@ -1702,6 +1733,8 @@ export default function Home() {
         </section>
       </main>
 
+      <PriorityPopup blocked={contactOpen} />
+
       {/* Contact Inquiry Modal */}
       {contactOpen && (
         <div
@@ -1751,7 +1784,7 @@ export default function Home() {
                       });
                       if (res.ok) {
                         setSubmitted(true);
-                        setFormState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "" });
+                        setFormState({ name: "", email: "", phone: "", swimmers: "", message: "", partyDate: "", estimatedSwimmers: "", swimmerAges: "", instructor: "" });
                       } else {
                         setSendError("Something went wrong. Please try again or email us directly.");
                       }
@@ -1790,6 +1823,20 @@ export default function Home() {
                     className="w-full px-4 py-3 rounded-xl text-sm"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
                   />
+                  {modalType === "swim" && (
+                    <select
+                      value={formState.instructor}
+                      onChange={(e) => setFormState(s => ({ ...s, instructor: e.target.value }))}
+                      className="contact-select w-full pl-4 pr-10 py-3 rounded-xl text-sm"
+                      style={{ color: formState.instructor ? "#fff" : "rgba(255,255,255,0.5)" }}
+                      aria-label="Instructor preference"
+                    >
+                      <option value="" disabled hidden>Instructor preference</option>
+                      {["No preference", ...INSTRUCTOR_PREFS].map((n) => (
+                        <option key={n} value={n} style={{ color: "#1A2E3B" }}>{n}</option>
+                      ))}
+                    </select>
+                  )}
                   {modalType === "swim" ? (
                     <input
                       placeholder="How many swimmers? (e.g. 2 kids, 1 adult)"

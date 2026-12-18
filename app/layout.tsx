@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | LUVESWIM",
   },
   description:
-    "Private swim lessons for kids and adults in Houston, TX. Certified instructor comes to your residential or community pool. Results guaranteed by lesson 10. That's the LUVE PROMISE.",
+    "Private swim lessons for kids and adults in Houston, TX. Certified instructors come to your residential or community pool. Results guaranteed by lesson 10. That's the LUVE PROMISE.",
   applicationName: "LUVE Swim",
   authors: [{ name: "Seth Green" }],
   creator: "LUVE Enterprises Group LLC",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "LUVESWIM | Houston's Best Swim Instructor",
+    title: "LUVESWIM | Houston's Best Swim Team",
     description:
       "Private swim lessons for kids and adults. We come to your residential or community pool. Results guaranteed by lesson 10, or your money back.",
     url: "https://luveswim.com",
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
         url: "/seth.jpg",
         width: 827,
         height: 989,
-        alt: "Seth Green — LUVE Swim instructor in Houston, TX",
+        alt: "LUVE Swim — private swim lessons in Houston, TX",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LUVESWIM | Houston's Best Swim Instructor",
+    title: "LUVESWIM | Houston's Best Swim Team",
     description:
       "Private swim lessons for kids and adults. We come to your residential or community pool. Results guaranteed by lesson 10.",
     images: ["/seth.jpg"],
